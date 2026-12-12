@@ -9,3 +9,5 @@ Draft 1, 12 December 2026. Private pending review. Designed for independent impl
 - [Plan and evidence](plan.md)
 
 Report concerns privately to Quiddance organization maintainers via an established private channel. Use synthetic fixtures. Never submit keys, kits, tokens or user records. Establish and verify a public security contact before publication.
+
+See [flows and fixtures](flows.md), [OpenAPI](openapi.json) and [CDDL](messages.cddl).

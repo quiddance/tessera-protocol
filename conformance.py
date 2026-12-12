@@ -1,0 +1,69 @@
+# /// script
+# dependencies = ["cryptography>=46", "cbor2>=5.7", "PyNaCl>=1.6"]
+# ///
+"""Independent deterministic fixtures. Inputs are public, synthetic test values."""
+from base64 import urlsafe_b64encode
+from hashlib import sha256
+from pathlib import Path
+import json
+import sys
+
+from cbor2 import dumps
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+from nacl.bindings import crypto_aead_xchacha20poly1305_ietf_encrypt
+
+def cbor(x):
+    return dumps(x, canonical=True)
+
+def digest(x):
+    return sha256(x).digest()
+
+def encode(x):
+    return urlsafe_b64encode(x).rstrip(b"=").decode()
+
+P = "https://identity.example"
+suite = "QUiDDANCE-V1"
+secret = bytes(range(32))
+signer = Ed25519PrivateKey.from_private_bytes(bytes(range(32,64)))
+recovery = Ed25519PrivateKey.from_private_bytes(HKDF(
+    algorithm=hashes.SHA256(), length=32, salt=digest(P.encode()),
+    info=b"QUiDDANCE-V1/recovery/sign").derive(secret))
+kem = X25519PrivateKey.from_private_bytes(bytes(range(64,96))).public_key().public_bytes_raw()
+other = X25519PrivateKey.from_private_bytes(bytes(range(96,128))).public_key().public_bytes_raw()
+target = digest(b"device")
+z = bytes(32)
+fields = [1, suite, P, "create", z, z, 1, z, target,
+          signer.public_key().public_bytes_raw(), kem, 7,
+          recovery.public_key().public_bytes_raw(), other, 1]
+
+def record(event):
+    b = cbor(event)
+    return cbor([b, signer.sign(b)])
+
+genesis = record(fields)
+identity = digest(genesis)
+proof = cbor([1,suite,P,"register",identity,target,secret,identity])
+# This independent kit vector tests encoding and signing derivation separately.
+# The genesis fixture uses independent syntactic recipient keys.
+payload = cbor([1,suite,P,identity,1,secret])
+fixture = {
+    "provider":P, "genesis":encode(genesis), "principal":encode(identity),
+    "proof":encode(proof), "signature":encode(signer.sign(proof)),
+    "kit":encode(payload+digest(payload)), "recovery_sign":encode(fields[12]),
+    "xchacha":encode(crypto_aead_xchacha20poly1305_ietf_encrypt(
+        b"synthetic", b"context", bytes(range(24)), secret)),
+    "invalid":[encode(b) for b in [
+        genesis+b"\0", genesis[:-1], b"\x98\x02"+genesis[1:],
+        record([2]+fields[1:]),record([1,"other"]+fields[2:]),
+        record(fields+[0]),record(fields[:10]+[z]+fields[11:])]]
+}
+path = Path(__file__).parent / "fixtures/v1.json"
+if sys.argv[1:] == ["--write"]:
+    path.write_text(json.dumps(fixture,indent=2)+"\n")
+elif json.loads(path.read_text()) != fixture:
+    raise SystemExit("V1 vector mismatch")
+else:
+    print("Independent CBOR, Ed25519, HKDF, XChaCha and malformed vectors match")
