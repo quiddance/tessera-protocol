@@ -1,4 +1,5 @@
 # /// script
+# requires-python = ">=3.13"
 # dependencies = ["cryptography>=46", "cbor2>=5.7", "PyNaCl>=1.6"]
 # ///
 """Independent deterministic fixtures. Inputs are public, synthetic test values."""
