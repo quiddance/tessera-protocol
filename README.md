@@ -1,5 +1,8 @@
 # Tessera protocol
 
+The [lifecycle extension](lifecycle.md) supersedes the original 256-record limit for paged clients. Full-history calls retain that bound.
+
+
 Draft 1, 12 December 2026. Private pending review. Designed for independent implementations. No Client or Cloud source is required to implement the wire format. No security or release clearance is implied.
 
 - [Architecture and decisions](architecture.md)

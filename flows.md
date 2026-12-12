@@ -1,5 +1,8 @@
 # Conformance profile, draft 1
 
+The [lifecycle extension](lifecycle.md) supersedes the original 256-record limit for paged clients. Full-history calls retain that bound.
+
+
 Use messages.cddl together with v1.md. Text fields match literally. Reject invalid, duplicate or missing required JSON fields. Content is always application/json. Unauthenticated bootstrap requests use a fresh proof over the challenge and operation. The issuer binds sessions to the current revision. Send no credentials to any other authority. Verify hostname and TLS. Serve only configured literal routes. This draft uses out-of-band discovery and deployment pinning. Never infer a provider from a kit.
 
 ~~~mermaid

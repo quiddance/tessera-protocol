@@ -2,10 +2,11 @@ key = bstr .size 32
 suite = "QUiDDANCE-V1"
 provider = tstr .size (11..261)
 record = [bstr .cbor event, signature: bstr .size 64]
-event = [1, suite, provider, op, id: key, prev: key, revision: 1..256,
+event = [1, suite, provider, op, id: key, prev: key, revision: 1..9223372036854775807,
          actor: key, target: key, sign: key, kem: key, rights: 0..7,
-         recovery-sign: key, recovery-kem: key, generation: 1..256]
+         recovery-sign: key, recovery-kem: key, generation: 1..9223372036854775807]
 op = "create" / "rotate" / "recover" / "permissions" / "revoke" / "close"
 proof = [1, suite, provider, purpose, id: key, device: key, challenge: key, head: key]
-purpose = "register" / "session" / "history" / "recover"
-kit-payload = [1, suite, provider, id: key, generation: 1..256, secret: key]
+purpose = "register" / "session" / "history" / "recover" / "resolve" / "takeover"
+kit-payload = [1, suite, provider, id: key, generation: 1..9223372036854775807, secret: key]
+cursor = [after: 0..9223372036854775807, head: key]
