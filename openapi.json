@@ -426,6 +426,247 @@
           }
         }
       }
+    },
+    "/v1/pair-start": {
+      "post": {
+        "operationId": "pairStart",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairSlot"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Refused or unavailable. See flows.md."
+          }
+        },
+        "security": [
+          {
+            "device": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Content-Digest",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Signature-Input",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Tessera-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Development pairing-preview only. Never authorizes enrollment."
+      }
+    },
+    "/v1/pair-join": {
+      "post": {
+        "operationId": "pairJoin",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairJoin"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Refused or unavailable. See flows.md."
+          }
+        },
+        "description": "Development pairing-preview only. Never authorizes enrollment."
+      }
+    },
+    "/v1/pair-poll": {
+      "post": {
+        "operationId": "pairPoll",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairSlot"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Refused or unavailable. See flows.md."
+          }
+        },
+        "security": [
+          {
+            "device": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Content-Digest",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Signature-Input",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Tessera-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Development pairing-preview only. Never authorizes enrollment."
+      }
+    },
+    "/v1/pair-cancel": {
+      "post": {
+        "operationId": "pairCancel",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairSlot"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Refused or unavailable. See flows.md."
+          }
+        },
+        "security": [
+          {
+            "device": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Content-Digest",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Signature-Input",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Tessera-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Development pairing-preview only. Never authorizes enrollment."
+      }
     }
   },
   "components": {
@@ -602,6 +843,73 @@
               {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9_-]{43}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "PairSlot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "session",
+          "expires",
+          "head"
+        ],
+        "properties": {
+          "session": {
+            "$ref": "#/components/schemas/Key"
+          },
+          "expires": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          },
+          "head": {
+            "$ref": "#/components/schemas/Key"
+          }
+        }
+      },
+      "PairJoin": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "offer"
+        ],
+        "properties": {
+          "offer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        }
+      },
+      "PairReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "session",
+          "expires",
+          "offer"
+        ],
+        "properties": {
+          "session": {
+            "$ref": "#/components/schemas/Key"
+          },
+          "expires": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          },
+          "offer": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
               },
               {
                 "type": "null"

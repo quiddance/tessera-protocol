@@ -51,7 +51,13 @@ proof = cbor([1,suite,P,"register",identity,target,secret,identity])
 # The genesis fixture uses independent syntactic recipient keys.
 payload = cbor([1,suite,P,identity,1,secret])
 cursor = cbor([1,suite,P,"resolve",identity,target,secret,digest(cbor([1,identity]))])
+sid = digest(b"synthetic pairing session")
+expires = 2110000120
+join = cbor([1, suite, P, "pair-join", sid, expires, target, fields[9], kem])
+qr = cbor([1, suite, P, "pair-qr", sid, expires, target, fields[9], kem, secret])
 fixture = {
+    "pair_session":encode(sid), "pair_expires":expires,
+    "pair_offer":encode(cbor([join,signer.sign(join)])), "pair_qr":encode(qr),
     "provider":P, "genesis":encode(genesis), "principal":encode(identity),
     "cursor":encode(cursor), "cursor_signature":encode(signer.sign(cursor)),
     "proof":encode(proof), "signature":encode(signer.sign(proof)),

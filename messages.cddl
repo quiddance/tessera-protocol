@@ -10,3 +10,7 @@ proof = [1, suite, provider, purpose, id: key, device: key, challenge: key, head
 purpose = "register" / "session" / "history" / "recover" / "resolve" / "takeover"
 kit-payload = [1, suite, provider, id: key, generation: 1..9223372036854775807, secret: key]
 cursor = [after: 0..9223372036854775807, head: key]
+pair-expiry = 1..9223372036854775807
+pair-join = [1, suite, provider, "pair-join", session: key, pair-expiry, device: key, sign: key, kem: key]
+pair-offer = [bstr .cbor pair-join, signature: bstr .size 64]
+pair-qr = [1, suite, provider, "pair-qr", session: key, pair-expiry, device: key, sign: key, kem: key, secret: key]
