@@ -2,7 +2,16 @@
 
 ## Pairing gate
 
-No qualifying reviewed RFC 9382 implementation identified. https://docs.rs/spake2/0.4.0 describes compatibility with a Python variant. https://github.com/djx-y-z/pakery explicitly disclaims independent audit. The 0.6.2 example uses Ristretto/SHA512. Neither establishes reviewed edwards25519 compatibility. Refuse both pairing modes until review and independent vectors, including confirmation failures. No OTP or ordinary DH fallback.
+**Blocked as of 12 December 2026.** The candidate group is edwards25519. No reviewed interoperable implementation has been qualified. Both pairing modes remain disabled. No OTP or ordinary DH fallback.
+
+[Section 6 of RFC 9382](https://www.rfc-editor.org/rfc/rfc9382.html#section-6) lists the edwards25519 suite. [Appendix B](https://www.rfc-editor.org/rfc/rfc9382.html#appendix-B) only supplies P-256 end-to-end vectors and supplies scalars directly. Those vectors cannot verify the edwards25519 exchange or our password mapping. Do not switch groups implicitly to obtain matching tests.
+
+| Candidate | Evidence checked | Outstanding |
+|---|---|---|
+| [RustCrypto spake2 0.4](https://docs.rs/spake2/0.4.0/spake2/) | Documents Python compatibility and no independent audit. | No demonstrated RFC-compatible transcript and confirmation for this profile. |
+| [pakery-spake2 0.6.2](https://docs.rs/crate/pakery-spake2/0.6.2) | Reports P-256 vector checks and documents its distinct Ristretto suite. [Upstream](https://github.com/djx-y-z/pakery) disclaims independent audit. | Neither suite establishes reviewed edwards25519 interoperability. |
+
+Before enabling enrollment, pin the candidate revision and review its maintenance, license and independent assessment. Require separately generated edwards25519 transcripts with fixed synthetic inputs, both role orderings, leading-zero codes, bound public keys and both confirmation tags. Test mismatched roles, keys, sessions, providers, approvals, expiry, duplicate requests and cancellation. Exercise the same vectors on every native target. A change of suite requires a reviewed protocol amendment. The profile below has no authorization effect.
 
 Candidate profile for review only. RFC 9382 §6 edwards25519, SHA256, HKDF, HMAC, RFC M and N, compressed encodings, RFC §3 transcript length prefixes, cofactor and §4 mutual confirmation. A initiates and B joins. Context is E([1,suite,P,"pair",session,expiry,Aid,Asign,Akem,Bid,Bsign,Bkem,rights]). Use E(["A",context]) and E(["B",context]) as identities. Proposed w reduces 64 bytes HKDF-SHA256(salt=H(context), IKM=eight ASCII digits including leading zeroes or 32 raw QR bytes, info="QUiDDANCE-V1/pair/w") little endian modulo subgroup order, reject zero. Check this mapping independently. Never persist w. One attempt per session, both endpoints discard after failure, cancellation, 120 seconds or restart. New session requires fresh local user action. No server resets. Deliver pinned history under the authenticated channel with transcript-bound authorization. Verify exact keys, both confirmations, admin authority and explicit approval before signing. Never transfer collection keys.
 
