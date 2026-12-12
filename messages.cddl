@@ -14,3 +14,9 @@ pair-expiry = 1..9223372036854775807
 pair-join = [1, suite, provider, "pair-join", session: key, pair-expiry, device: key, sign: key, kem: key]
 pair-offer = [bstr .cbor pair-join, signature: bstr .size 64]
 pair-qr = [1, suite, provider, "pair-qr", session: key, pair-expiry, device: key, sign: key, kem: key, secret: key]
+; Opt-in enrollment experiment only
+op /= "enroll"
+pair-context = [1, suite, provider, "Tessera-pair-1/SPAKE2-P256-SHA256-HKDF-HMAC",
+                "desktop" / "qr", session: key, pair-expiry,
+                a-device: key, a-sign: key, a-kem: key, b-device: key, b-sign: key, b-kem: key, 4]
+pair-role = ["A" / "B", bstr .cbor pair-context]

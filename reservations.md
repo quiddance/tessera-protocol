@@ -1,5 +1,7 @@
 # Pairing reservations, development draft, 12 December 2026
 
+The original draft below records the reservation-only baseline. The [13 December enrollment experiment](enrollment.md) supersedes its preview limitations for explicitly enabled test builds. The production review gate remains in place.
+
 Basis: Quiddance Identity Platform §§6, 7, 11, 12, 14 and 25, protocol b3ff0f7, SDK 8a3edfd and server 1a04a06. The optional pairing-preview build exercises the initial states only. Default servers return 404. The [review gate](extensions.md) applies even to preview builds. There is no approval, credential, enrollment or collection-key path. A signature here proves control of a proposed signing key only. A relay or link holder can reserve a slot first and deny service.
 
 ## Inputs

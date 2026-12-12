@@ -8,6 +8,7 @@ Draft 1, 12 December 2026. Private pending review. Designed for independent impl
 - [Architecture and decisions](architecture.md)
 - [Version 1 identity, authentication and recovery](v1.md)
 - [Development pairing reservations](reservations.md)
+- [Opt-in authenticated enrollment experiment](enrollment.md)
 - [Pairing and future extensions](extensions.md)
 - [Threat model](threats.md)
 - [Plan and evidence](plan.md)

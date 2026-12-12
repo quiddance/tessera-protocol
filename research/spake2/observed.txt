@@ -1,0 +1,29 @@
+Rust: four Appendix B cases match both shares, both confirmations and both session keys
+all modules verified
+ok  	github.com/backkem/spake2-go	0.212s
+ok  	github.com/CzarJoti/gospake2	0.377s
+=== RUN   TestScalarByteOrder
+    encoding_test.go:24: default scalar exposes little-endian bytes, distinct from the RFC transcript field
+--- PASS: TestScalarByteOrder (0.00s)
+=== RUN   TestTranscriptBoundary
+    encoding_test.go:35: Go v0.0.1 changes the transcript when AAD is present
+--- PASS: TestTranscriptBoundary (0.00s)
+PASS
+ok  	example.invalid/qualification	0.316s
+identities-only Rust=A confirmed=10/10
+identities-only Rust=B confirmed=10/10
+aad Rust=A confirmed=0/10
+aad Rust=B confirmed=0/10
+input Rust=A confirmed=0/10
+input Rust=B confirmed=0/10
+identity Rust=A confirmed=0/10
+identity Rust=B confirmed=0/10
+tag Rust=A confirmed=0/10
+tag Rust=B confirmed=0/10
+aarch64-pc-windows-msvc
+x86_64-pc-windows-msvc
+x86_64-unknown-linux-gnu
+aarch64-unknown-linux-gnu
+aarch64-apple-ios
+aarch64-apple-ios-sim
+aarch64-linux-android

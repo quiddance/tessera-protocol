@@ -1,5 +1,7 @@
 # Proposals excluded from the current wire subset
 
+The original draft below records the reservation-only baseline. The [13 December enrollment experiment](enrollment.md) supersedes its preview limitations for explicitly enabled test builds. The production review gate remains in place.
+
 ## Pairing gate
 
 **Blocked as of 12 December 2026.** The candidate group is edwards25519. No reviewed interoperable implementation has been qualified. Both pairing modes remain disabled. No OTP or ordinary DH fallback.

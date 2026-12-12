@@ -1,0 +1,12 @@
+[package]
+name="rfc9382-check"
+version="0.0.0"
+edition="2024"
+publish=false
+[dependencies]
+pakery-spake2={version="=0.6.2",features=["test-utils"]}
+pakery-core="=0.6.2"
+pakery-crypto={version="=0.6.2",default-features=false,features=["p256","spake2"]}
+hex="0.4"
+getrandom={version="0.4",features=["sys_rng"]}
+rand_core="0.10"

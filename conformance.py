@@ -76,3 +76,30 @@ elif json.loads(path.read_text()) != fixture:
     raise SystemExit("V1 vector mismatch")
 else:
     print("Independent CBOR, Ed25519, HKDF, XChaCha and malformed vectors match")
+
+# Independent preview vectors for the CBOR context, scalar mapping and role identities.
+# The input bytes here are synthetic, including both private inputs.
+from cryptography.hazmat.primitives.asymmetric import ec
+profile = "Tessera-pair-1/SPAKE2-P256-SHA256-HKDF-HMAC"
+guest = [
+    digest(b"guest"),
+    Ed25519PrivateKey.from_private_bytes(bytes(range(128,160))).public_key().public_bytes_raw(),
+    X25519PrivateKey.from_private_bytes(bytes(range(160,192))).public_key().public_bytes_raw(),
+]
+enrollment = record([1,suite,P,"enroll",identity,identity,2,target,*guest,4,*fields[12:]])
+pair = {"event":encode(enrollment)}
+for mode, value in (("desktop", b"00012345"), ("qr", secret)):
+    context = cbor([1,suite,P,profile,mode,sid,expires,*fields[8:11],*guest,4])
+    wide = HKDF(algorithm=hashes.SHA256(), length=64, salt=digest(context),
+                info=b"QUiDDANCE-V1/pair/w").derive(value)
+    w = int.from_bytes(wide,"big") % ec.SECP256R1().group_order
+    assert w != 0
+    pair[mode] = {"context":encode(digest(context)), "w":encode(w.to_bytes(32,"big")),
+                  "a":encode(cbor(["A",context])), "b":encode(cbor(["B",context]))}
+pair_path = Path(__file__).parent / "fixtures/enrollment.json"
+if sys.argv[1:] == ["--write"]:
+    pair_path.write_text(json.dumps(pair,indent=2)+"\n")
+elif json.loads(pair_path.read_text()) != pair:
+    raise SystemExit("Pairing preview vector mismatch")
+else:
+    print("Independent pairing contexts, scalars, identities and signed enrollment match")

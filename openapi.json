@@ -667,6 +667,114 @@
         ],
         "description": "Development pairing-preview only. Never authorizes enrollment."
       }
+    },
+    "/v1/pair-owner": {
+      "post": {
+        "operationId": "pairOwner",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairFrame"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/FrameReceipt"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Mutation"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Refused or unavailable. See flows.md."
+          }
+        },
+        "security": [
+          {
+            "device": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Content-Digest",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Signature-Input",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Tessera-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Opt-in enrollment preview only. See enrollment.md for steps and authorization."
+      }
+    },
+    "/v1/pair-guest": {
+      "post": {
+        "operationId": "pairGuest",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairFrame"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FrameReceipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Refused or unavailable. See flows.md."
+          }
+        },
+        "description": "Opt-in enrollment preview only. See enrollment.md for steps and authorization."
+      }
     }
   },
   "components": {
@@ -910,6 +1018,76 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 1024
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "PairFrame": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "session",
+          "expires",
+          "step",
+          "payload"
+        ],
+        "properties": {
+          "session": {
+            "$ref": "#/components/schemas/Key"
+          },
+          "expires": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          },
+          "step": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "payload": {
+            "type": "string",
+            "maxLength": 2784
+          },
+          "record": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Record"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "FrameReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "session",
+          "expires",
+          "offer"
+        ],
+        "properties": {
+          "session": {
+            "$ref": "#/components/schemas/Key"
+          },
+          "expires": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          },
+          "offer": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2784
               },
               {
                 "type": "null"
