@@ -88,13 +88,17 @@ guest = [
 ]
 enrollment = record([1,suite,P,"enroll",identity,identity,2,target,*guest,4,*fields[12:]])
 pair = {"event":encode(enrollment)}
-for mode, value in (("desktop", b"00012345"), ("qr", secret)):
-    context = cbor([1,suite,P,profile,mode,sid,expires,*fields[8:11],*guest,4])
+for name, mode, value, suffix in (
+    ("desktop", "desktop", b"00012345", []),
+    ("qr", "qr", secret, []),
+    ("retry", "desktop", b"00012345", [1]),
+):
+    context = cbor([1,suite,P,profile,mode,sid,expires,*fields[8:11],*guest,4,*suffix])
     wide = HKDF(algorithm=hashes.SHA256(), length=64, salt=digest(context),
                 info=b"QUiDDANCE-V1/pair/w").derive(value)
     w = int.from_bytes(wide,"big") % ec.SECP256R1().group_order
     assert w != 0
-    pair[mode] = {"context":encode(digest(context)), "w":encode(w.to_bytes(32,"big")),
+    pair[name] = {"context":encode(digest(context)), "w":encode(w.to_bytes(32,"big")),
                   "a":encode(cbor(["A",context])), "b":encode(cbor(["B",context]))}
 pair_path = Path(__file__).parent / "fixtures/enrollment.json"
 if sys.argv[1:] == ["--write"]:
