@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 96 96">
+  <title>Tessera protocol</title>
+  <rect x="-16" y="-16" width="96" height="96" rx="21" fill="#171421"/>
+  <path stroke="#7ddaff" stroke-width="5" fill="none" d="M6 7h52v12H38v38H26V19H6z"/>
+  <path fill="#e4fb69" d="M4 32h13v13H4zm43 0h13v13H47z"/>
+</svg>
