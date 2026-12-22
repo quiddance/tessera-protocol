@@ -18,5 +18,8 @@ pair-qr = [1, suite, provider, "pair-qr", session: key, pair-expiry, device: key
 op /= "enroll"
 pair-context = [1, suite, provider, "Tessera-pair-1/SPAKE2-P256-SHA256-HKDF-HMAC",
                 "desktop" / "qr", session: key, pair-expiry,
-                a-device: key, a-sign: key, a-kem: key, b-device: key, b-sign: key, b-kem: key, 4]
+                a-device: key, a-sign: key, a-kem: key, b-device: key, b-sign: key, b-kem: key, 4,
+                ? retry-round: 1..255] ; desktop retries only
 pair-role = ["A" / "B", bstr .cbor pair-context]
+; Optional encrypted device description, padded externally to 256 bytes.
+pair-info = [1, name: tstr .size (1..96), model: tstr .size (1..80), platform: tstr .size (1..24)]
